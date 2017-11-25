@@ -1,5 +1,3 @@
-# Working with Sourcery 
-
 ## Introduction
 
 [Sourcery](https://github.com/krzysztofzablocki/Sourcery) is a code generator for Swift, built on top of Apple's own SourceKit. It’s an open-source project created by Krzysztof Zabłocki 
