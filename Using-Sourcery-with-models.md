@@ -35,7 +35,7 @@ In order to tell sourcery that we want to generate code for our Vapor model, add
     }
 
 **`AutoModelGeneratable`** annotation is required and will generate code for `Keys` structure and `RowRepresentable` protocol.
-**`toJSON`**, **`fromJSON`**, **`Updateable`**, **`Preparation`**,  **`ResponseRepresentable`**, **`Timestampable`**, are optional and will generate appropriate protocols for each annotation.
+**`toJSON`**, **`fromJSON`**, **`Updateable`**, **`Preparation`**,  **`ResponseRepresentable`**, **`Timestampable`** are optional and will generate appropriate protocols for each annotation.
 
 
 If model has relations we need to tell our template what relation is used on variable(because relations can't be automated). Under variable add annotation:
