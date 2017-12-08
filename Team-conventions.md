@@ -3,8 +3,8 @@
 * Convention for unit-test function name is "testThat..." (example: testThatSomethingDoesSomething)
 
 
-# Sourcery Templates 
-* All models generated with Sourcery template 
+# Sourcery Templating 
+* [All models](https://github.com/cocoaheadsru/server/wiki/Using-Sourcery-with-models) generated with Sourcery template 
 * "allTests" list(for XCTestCase) for Linux generated with Sourcery template 
 
 # Approving Pull Requests 
