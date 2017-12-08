@@ -4,4 +4,4 @@
 
 # Project 
 
-* In case then an issue is reason to PR, _don't_ move issue to ``in-review`` column. Move to ``done`` column after merge.
+* In case when an issue is reason to PR, _don't_ move issue to ``in-review`` column. Move to ``done`` column after merge.
