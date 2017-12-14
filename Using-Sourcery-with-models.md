@@ -34,7 +34,7 @@ In order to tell sourcery that we want to generate code for our Vapor model, add
 
     }
 
-**`AutoModelGeneratable`** annotation is required and will generate code for `Keys` structure and `RowRepresentable` protocol.
+**`AutoModelGeneratable`** annotation is required and will generate code for `Keys` structure, `static var entity` property(for DB table name) and `RowRepresentable` protocol.
 **`toJSON`**, **`fromJSON`**, **`Updateable`**, **`Preparation`**,  **`ResponseRepresentable`**, **`Timestampable`** are optional and will generate appropriate protocols for each annotation.
 
 
@@ -52,6 +52,10 @@ If model has relations we need to tell our template what relation is used on var
 
 `relatedModel` is required annotation, other annotations are optional and has default values(defaut for `relation` is `foreignKey`, for `unique` is `false`)
 
+Model JSON representation can have nested JSON fields for its relations. For this purpose we have `nestedJSONField` annotation. Template will use `city` as field name and use city() function in your model for getting related model. If function is called `registrationForm`, field name will be snake case automatically(`"registration_form"`)
+<!-- Separate code from list -->
+    // sourcery: relatedModel = City, nestedJSONField = city
+    var cityId: Identifier
 
 Also if model has enums they can also be generated. For example, enum variable with two cases: video and slide, would be annotated like this: 
 <!-- Separate code from list -->
