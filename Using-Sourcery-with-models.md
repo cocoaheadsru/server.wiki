@@ -52,6 +52,8 @@ If model has relations we need to tell our template what relation is used on var
 
 `relatedModel` is required annotation, other annotations are optional and has default values(defaut for `relation` is `foreignKey`, for `unique` is `false`)
 
+**Handling nested JSON Fields**
+
 Model JSON representation can have nested JSON fields for its relations. For this purpose we have `nestedJSONField` annotation. Template will use `city` as field name and use city() function in your model for getting related model. If function is called `registrationForm`, field name will be snake case automatically(`"registration_form"`)
 <!-- Separate code from list -->
     // sourcery: relatedModel = City, nestedJSONField = city
