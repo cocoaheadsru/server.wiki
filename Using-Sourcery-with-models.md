@@ -59,6 +59,8 @@ Model JSON representation can have nested JSON fields for its relations. For thi
     // sourcery: relatedModel = City, nestedJSONField = city
     var cityId: Identifier
 
+**Auto enum generation support**
+
 Also if model has enums they can also be generated. For example, enum variable with two cases: video and slide, would be annotated like this: 
 <!-- Separate code from list -->
     // sourcery: enum, video, slide 
