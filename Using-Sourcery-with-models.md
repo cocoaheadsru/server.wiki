@@ -42,7 +42,7 @@ In order to tell sourcery that we want to generate code for our Vapor model, add
 **`toJSON`**, **`fromJSON`**, **`Updateable`**, **`Preparation`**,  **`ResponseRepresentable`**, **`Timestampable`** are optional and will generate appropriate protocols for each annotation.
 
 
-If model has relations, we can explicitly add annotation to emphasise relation details or it will be done implicitly, in this case annotations are optional. Under variable add annotation:
+If model has relations, we can explicitly add annotation to emphasise relation details or it will be done implicitly, for relation properties annotations are optional:
 
 - Example 1: property connected to User model, and is also unique
 <!-- Separate code from list -->
