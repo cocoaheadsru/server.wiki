@@ -57,8 +57,8 @@ Example 2: property connected to City model(if not added explicitly in annotatio
 
 Model JSON representation can have nested JSON fields for its relations. 
 For this purpose we have `nestedJSONField` and `nestedJSONRepresentableField` annotations.
-- nestedJSONField for primitive types(String, [String], Int and so on...)
-- nestedJSONRepresentableField for types that conform JSONRepresentable protocol([SomeModel], SomeModel so on...)
+- `nestedJSONField` for primitive types(String, [String], Int and so on...)
+- `nestedJSONRepresentableField` for types that conform JSONRepresentable protocol([SomeModel], SomeModel so on...)
 
 Template will use `place` as field name. If function is called `registrationForm`, field name will be snakecased automatically(`"registration_form"`):
 <!-- Separate code from list -->
