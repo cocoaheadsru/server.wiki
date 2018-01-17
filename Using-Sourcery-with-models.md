@@ -22,7 +22,6 @@ Open terminal and run this command to install Sourcery using Mint.
 Download Mint Package manager
 <!-- Separate code from list -->
 `brew tap yonaskolb/Mint https://github.com/yonaskolb/Mint.git`
-<!-- Separate code from list -->
 `brew install mint`
 <!-- Separate code from list -->
 Download latest Sourcery package with Mint
