@@ -75,6 +75,7 @@ Or field like this("speakers_photos": ["test", "test", "test"])
     }
 
 **Ignoring fields in JSON**
+
 Sometimes we don't need some properties to be generated in makeJSON() implementation. For example if we use "place" from example above property "place_id" make no sense there, so we ignore it.
 <!-- Separate code from list -->
     // sourcery: ignoreInJSON
