@@ -15,7 +15,7 @@ Because Vapor models have a lot of convenient protocols that they can conform, t
 
 ## Installation
 
-Open terminal and run this command to install Sourcery using brew.
+Open terminal and run this command to install Sourcery using Mint.
 
 <!-- Separate code from list -->
 
@@ -46,27 +46,43 @@ In order to tell sourcery that we want to generate code for our Vapor model, add
 **`toJSON`**, **`fromJSON`**, **`Updateable`**, **`Preparation`**,  **`ResponseRepresentable`**, **`Timestampable`** are optional and will generate appropriate protocols for each annotation.
 
 
-If model has relations we need to tell our template what relation is used on variable(because relations can't be automated). Under variable add annotation:
+If model has relations, we can explicitly add annotation to emphasise relation details or it will be done implicitly, in this case annotations are optional. Under variable add annotation:
 
-- For parent relation 
+- Example 1: property connected to User model, and is also unique
 <!-- Separate code from list -->
-     // sourcery: relation = parent, relatedModel = User, unique = true 
+     // sourcery: relatedModel = User, unique = true 
      var userId: Identifier 
 
-- For foreignKey relation 
+- Example 2: property connected to City model(if not added explicitly in annotation, it will be taken from property name), not unique and also can be NULL as it's optional 
 <!-- Separate code from list -->
-    // sourcery: relation = foreignKey, relatedModel = City 
-    var cityId: Identifier
-
-`relatedModel` is required annotation, other annotations are optional and has default values(defaut for `relation` is `foreignKey`, for `unique` is `false`)
+    var cityId: Identifier?
 
 **Handling nested JSON Fields**
 
 Model JSON representation can have nested JSON fields for its relations. 
-For this purpose we have `nestedJSONField` annotation. Template will use `city` as field name and use `city()` function in your model for getting related model. If function is called `registrationForm`, field name will be snake case automatically(`"registration_form"`)
+For this purpose we have `nestedJSONField` and `nestedJSONRepresentableField` annotations.
+- nestedJSONField for primitive types(String, [String], Int and so on...)
+- nestedJSONRepresentableField for types that conform JSONRepresentable protocol([SomeModel], SomeModel so on...)
+
+Template will use `place` as field name. If function is called `registrationForm`, field name will be snakecased automatically(`"registration_form"`):
 <!-- Separate code from list -->
-    // sourcery: relatedModel = City, nestedJSONField = city
-    var cityId: Identifier
+    // sourcery: nestedJSONRepresentableField
+    func place() throws -> Place? {
+      return try parent(id: placeId).get()
+    }
+
+Or field like this("speakers_photos": ["test", "test", "test"])
+<!-- Separate code from list -->
+    // sourcery: nestedJSONField
+    func speakersPhotos() throws -> [String] {
+      return ["test", "test", "test"]
+    }
+
+**Ignoring fields in JSON**
+Sometimes we don't need some properties to be generated in makeJSON() implementation. For example if we use "place" from example above property "place_id" make no sense there, so we ignore it.
+<!-- Separate code from list -->
+    // sourcery: ignoreInJSON
+    var placeId: Identifier
 
 **Auto enum generation support**
 
