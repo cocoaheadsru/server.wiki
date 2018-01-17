@@ -44,12 +44,12 @@ In order to tell sourcery that we want to generate code for our Vapor model, add
 
 If model has relations, we can explicitly add annotation to emphasise relation details or it will be done implicitly, for relation properties annotations are optional:
 
-- Example 1: property connected to User model, and is also unique
+Example 1: property connected to User model, and is also unique
 <!-- Separate code from list -->
      // sourcery: relatedModel = User, unique = true 
      var userId: Identifier 
 
-- Example 2: property connected to City model(if not added explicitly in annotation, it will be taken from property name), not unique and also can be NULL as it's optional 
+Example 2: property connected to City model(if not added explicitly in annotation, it will be taken from property name), not unique and also can be NULL as it's optional 
 <!-- Separate code from list -->
     var cityId: Identifier?
 
