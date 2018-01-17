@@ -19,7 +19,15 @@ Open terminal and run this command to install Sourcery using brew.
 
 <!-- Separate code from list -->
 
-    brew install sourcery
+Download Mint Package manager
+<!-- Separate code from list -->
+`brew tap yonaskolb/Mint https://github.com/yonaskolb/Mint.git`
+<!-- Separate code from list -->
+`brew install mint`
+<!-- Separate code from list -->
+Download latest Sourcery package with Mint
+<!-- Separate code from list -->
+`mint install krzysztofzablocki/Sourcery`
 
 ## Usage
 
@@ -71,4 +79,4 @@ Also if model has enums they can also be generated. For example, enum variable w
 
 After this, run `SourceryGenerator.command` script that will generate code in new file and will place it in model's folder.(Model must have necessary variables and initializer for them)
 
-If you use Xcode, do not forget to add generated file to project and choose proper target membership for it. 
+If you use Xcode, do not forget to add generated file to project and choose `App` as target membership for it. 
