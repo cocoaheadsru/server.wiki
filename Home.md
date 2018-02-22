@@ -1,3 +1,8 @@
-Welcome to the server wiki!
+Welcome to the CocoaHeadsRU-community server API wiki!
+
+Documentation consist of three main pats for: 
+1. Frontend developers - [iOS](https://github.com/cocoaheadsru/application), `web` - this is API "users" here there are API-description and usage examples 
+2. Backend developers - project structure, main models, controllers, middleware, tests, github-flow, general approaches and conventions to developing
+3. DevOps engineer -  in this part describing work with project configs, Jenkins and servers infrastructure  
 
 Our API approach https://github.com/nodes-vapor/readme/blob/master/Documentation/how-to-write-apis.md
